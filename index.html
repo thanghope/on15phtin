@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azota Ôn Tập - Tin Học 12 (Bài 11, 12, 13, 14)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f6fb;
+      color: #1e293b;
+      margin: 0;
+    }
+    .azota-shadow {
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+      border: 1px solid #e2e8f0;
+    }
+    .option-card {
+      transition: all 0.15s ease;
+    }
+    .option-card:hover:not(.option-disabled) {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+    .nav-btn {
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+      transform: translateY(-1px);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="btn-home-logo" class="flex items-center gap-2.5 text-left focus:outline-none group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-extrabold text-lg shadow-sm group-hover:scale-105 transition">
+            A
+          </div>
+          <div class="leading-tight min-w-0">
+            <div class="font-bold text-slate-900 text-sm sm:text-base truncate flex items-center gap-1.5">
+              <span>AZOTA Ôn Tập</span>
+              <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Tin học 12</span>
+            </div>
+            <div class="text-xs text-slate-500 truncate">Bài 11, 12, 13, 14 • Kiểm tra 15 phút</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Header Right Controls (shown during quiz) -->
+      <div id="header-quiz-controls" class="hidden items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center gap-1.5 text-sm font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
+          <span>Đã làm:</span>
+          <span id="header-progress" class="font-bold text-blue-700">0/40</span>
+        </div>
+        <div id="timer-badge" class="flex items-center gap-1.5 bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg font-mono font-bold text-sm sm:text-base">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="timer-display">00:00</span>
+        </div>
+        <button id="btn-submit-top" class="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm px-4 py-2 rounded-lg shadow-sm transition cursor-pointer">
+          Nộp bài
+        </button>
+      </div>
+
+      <!-- Header Right (shown on start / result) -->
+      <div id="header-home-controls" class="flex items-center gap-2">
+        <button id="btn-show-history" class="text-sm font-medium text-slate-600 hover:text-blue-700 hover:bg-blue-50 px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3M3 12a9 9 0 1018 0 9 9 0 00-18 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Lịch sử làm bài</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- VIEW 1: START / CONFIG SCREEN -->
+    <section id="view-start" class="fade-in max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 azota-shadow overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 px-6 sm:px-8 py-7 text-white">
+          <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium mb-3">
+            <span>📄 Nguồn: KTRA 15P BÀI 11,12,13,14 LỚP 12.docx</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Đề Ôn Tập Trắc Nghiệm Tin Học 12</h1>
+          <p class="mt-2 text-blue-100 text-sm sm:text-base max-w-2xl">
+            Tổng hợp đầy đủ 40 câu hỏi trắc nghiệm thuộc 4 bài học: Đa phương tiện & Khung nội tuyến, Biểu mẫu, Khái niệm CSS và Định dạng văn bản bằng CSS.
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Student Name -->
+          <div>
+            <label for="input-student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Họ và tên thí sinh</label>
+            <input id="input-student-name" type="text" placeholder="Nhập họ tên của bạn (VD: Nguyễn Văn A)..."
+              class="w-full sm:max-w-md px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm" />
+          </div>
+
+          <!-- Lesson Selection -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-sm font-semibold text-slate-700">Chọn phạm vi ôn tập</label>
+              <span id="selected-count-label" class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">40 câu hỏi</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="scope-buttons">
+              <button data-scope="all" class="scope-btn active text-left p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-900 transition cursor-pointer">
+                <div class="font-bold text-sm">Tất cả</div>
+                <div class="text-xs text-blue-700 mt-0.5">40 câu • 4 bài</div>
+              </button>
+              <button data-scope="11" class="scope-btn text-left p-3 rounded-xl border border-slate-200 hover:border-blue-300 bg-white text-slate-800 transition cursor-pointer">
+                <div class="font-bold text-sm">Bài 11</div>
+                <div class="text-xs text-slate-500 mt-0.5">10 câu • Media</div>
+              </button>
+              <button data-scope="12" class="scope-btn text-left p-3 rounded-xl border border-slate-200 hover:border-blue-300 bg-white text-slate-800 transition cursor-pointer">
+                <div class="font-bold text-sm">Bài 12</div>
+                <div class="text-xs text-slate-500 mt-0.5">10 câu • Biểu mẫu</div>
+              </button>
+              <button data-scope="13" class="scope-btn text-left p-3 rounded-xl border border-slate-200 hover:border-blue-300 bg-white text-slate-800 transition cursor-pointer">
+                <div class="font-bold text-sm">Bài 13</div>
+                <div class="text-xs text-slate-500 mt-0.5">10 câu • Vai trò CSS</div>
+              </button>
+              <button data-scope="14" class="scope-btn text-left p-3 rounded-xl border border-slate-200 hover:border-blue-300 bg-white text-slate-800 transition cursor-pointer">
+                <div class="font-bold text-sm">Bài 14</div>
+                <div class="text-xs text-slate-500 mt-0.5">10 câu • Văn bản CSS</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode Selection -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Chọn chế độ làm bài</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button data-mode="exam" class="mode-btn active text-left p-4 rounded-xl border-2 border-blue-600 bg-blue-50/70 transition cursor-pointer flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900 text-sm">Thi thử (Chuẩn Azota)</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Tính giờ đếm ngược, nộp bài mới chấm điểm và hiện đáp án chi tiết.</div>
+                </div>
+              </button>
+
+              <button data-mode="practice" class="mode-btn text-left p-4 rounded-xl border border-slate-200 hover:border-blue-300 bg-white transition cursor-pointer flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900 text-sm">Luyện tập (Biết đáp án ngay)</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Chọn đáp án hiện ngay Đúng/Sai kèm ghi chú, thoải mái thời gian ôn tập.</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Options -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="opt-shuffle-q" type="checkbox" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" />
+              <span class="text-sm text-slate-700 font-medium">Đảo thứ tự câu hỏi</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="opt-shuffle-a" type="checkbox" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" />
+              <span class="text-sm text-slate-700 font-medium">Đảo thứ tự đáp án</span>
+            </label>
+            <div id="duration-wrapper" class="flex items-center gap-2">
+              <label for="opt-duration" class="text-sm text-slate-700 font-medium whitespace-nowrap">Thời gian:</label>
+              <select id="opt-duration" class="text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="15">15 phút</option>
+                <option value="30">30 phút</option>
+                <option value="45" selected>45 phút</option>
+                <option value="60">60 phút</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+            <button id="btn-start-quiz" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-base px-8 py-3 rounded-xl shadow-md shadow-blue-600/20 transition cursor-pointer flex items-center justify-center gap-2">
+              <span>Bắt đầu làm bài</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </button>
+            <span class="text-xs text-slate-500">Mẹo: Có thể đánh dấu câu phân vân bằng nút cờ 🚩</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ / PRACTICE WORKSPACE -->
+    <section id="view-quiz" class="hidden fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Questions -->
+        <div class="lg:col-span-8 xl:col-span-9 space-y-4">
+          <!-- Info & Filter Bar -->
+          <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 azota-shadow">
+            <div class="text-sm font-medium text-slate-700 flex items-center gap-2">
+              <span id="quiz-mode-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Thi thử</span>
+              <span id="quiz-scope-title" class="truncate max-w-[200px] sm:max-w-none">Tất cả (Bài 11–14)</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs font-medium" id="filter-bar">
+              <button data-filter="all" class="filter-btn active px-2.5 py-1 rounded-lg bg-blue-600 text-white cursor-pointer">Tất cả</button>
+              <button data-filter="unanswered" class="filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Chưa làm</button>
+              <button data-filter="flagged" class="filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Đánh dấu</button>
+            </div>
+          </div>
+
+          <!-- Questions Container -->
+          <div id="questions-container" class="space-y-4"></div>
+
+          <!-- Bottom Submit Bar -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 azota-shadow">
+            <div class="text-sm text-slate-600">
+              Bạn đã hoàn thành <span id="bottom-answered-count" class="font-bold text-blue-700">0/40</span> câu hỏi.
+            </div>
+            <button id="btn-submit-bottom" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+              Nộp bài ngay
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Answer Sheet (Azota Grid) -->
+        <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 azota-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-slate-900 text-sm sm:text-base">Phiếu trả lời</h2>
+              <span id="sidebar-stats-badge" class="text-xs font-semibold text-slate-500">0/40 đã làm</span>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-600 mb-3 pb-3 border-b border-slate-100">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span> Đã chọn</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm border-2 border-amber-500 bg-amber-50 inline-block"></span> Đánh dấu</span>
+            </div>
+
+            <!-- Number Grid -->
+            <div id="answer-sheet-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[50vh] overflow-y-auto pr-1"></div>
+
+            <!-- Quick Counts -->
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-100 text-center">
+              <div class="bg-blue-50 rounded-lg py-1.5">
+                <div id="stat-answered" class="font-bold text-blue-700 text-sm">0</div>
+                <div class="text-[10px] text-blue-600 font-medium">Đã làm</div>
+              </div>
+              <div class="bg-slate-50 rounded-lg py-1.5">
+                <div id="stat-remaining" class="font-bold text-slate-700 text-sm">40</div>
+                <div class="text-[10px] text-slate-500 font-medium">Chưa làm</div>
+              </div>
+              <div class="bg-amber-50 rounded-lg py-1.5">
+                <div id="stat-flagged" class="font-bold text-amber-700 text-sm">0</div>
+                <div class="text-[10px] text-amber-600 font-medium">Đánh dấu</div>
+              </div>
+            </div>
+
+            <button id="btn-submit-sidebar" class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+              Nộp bài
+            </button>
+            <button id="btn-exit-quiz" class="mt-2 w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs py-2 rounded-xl transition cursor-pointer">
+              ← Quay lại chọn đề
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULT & DETAILED REVIEW -->
+    <section id="view-result" class="hidden fade-in max-w-5xl mx-auto space-y-6">
+      <!-- Score Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 azota-shadow overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-700 to-indigo-700 px-6 py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-blue-200">Kết quả bài làm</div>
+            <h2 id="result-student-name" class="text-2xl font-extrabold mt-0.5">Thí sinh</h2>
+            <p id="result-subtitle" class="text-sm text-blue-100 mt-1">Đề Tin học 12 • Bài 11–14</p>
+          </div>
+          <div class="flex items-center gap-4 bg-white/15 backdrop-blur-sm rounded-2xl px-6 py-4 self-start sm:self-auto">
+            <div class="text-center">
+              <div id="result-score" class="text-4xl font-extrabold leading-none">0.0</div>
+              <div class="text-[11px] text-blue-100 font-medium mt-1">Điểm (hệ 10)</div>
+            </div>
+            <div class="w-px h-10 bg-white/25"></div>
+            <div class="text-sm space-y-1">
+              <div>Đúng: <span id="result-correct-text" class="font-bold">0/0</span></div>
+              <div>Thời gian: <span id="result-time-text" class="font-bold">00:00</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <!-- Per-lesson breakdown -->
+          <div>
+            <h3 class="text-sm font-bold text-slate-800 mb-3">Phân tích theo từng bài học</h3>
+            <div id="lesson-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-slate-100">
+            <button id="btn-retry-wrong" class="hidden bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer">
+              Làm lại các câu sai
+            </button>
+            <button id="btn-retake-same" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer">
+              Làm lại đề này
+            </button>
+            <button id="btn-new-config" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer">
+              Chọn đề / Chế độ khác
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review List -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-bold text-slate-900 text-lg">Xem lại chi tiết bài làm</h3>
+          <div class="flex items-center gap-1.5 text-xs font-medium">
+            <button data-rfilter="all" class="rfilter-btn active px-3 py-1.5 rounded-lg bg-blue-600 text-white cursor-pointer">Tất cả</button>
+            <button data-rfilter="correct" class="rfilter-btn px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Câu đúng</button>
+            <button data-rfilter="wrong" class="rfilter-btn px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Câu sai / Chưa làm</button>
+          </div>
+        </div>
+        <div id="review-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div id="modal-submit" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+      <h3 class="text-lg font-bold text-slate-900">Xác nhận nộp bài</h3>
+      <p id="modal-submit-msg" class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Bạn có chắc chắn muốn nộp bài ngay bây giờ không?
+      </p>
+      <div class="flex items-center justify-end gap-2.5 mt-6">
+        <button id="btn-cancel-submit" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+          Làm tiếp
+        </button>
+        <button id="btn-confirm-submit" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition cursor-pointer">
+          Đồng ý nộp bài
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY MODAL -->
+  <div id="modal-history" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl max-h-[80vh] flex flex-col fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900">Lịch sử làm bài</h3>
+        <button id="btn-close-history" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="history-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+      <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center">
+        <button id="btn-clear-history" class="text-xs text-rose-600 hover:underline cursor-pointer">Xóa lịch sử</button>
+        <button id="btn-close-history-bottom" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // DỮ LIỆU ĐỀ THI TỪ FILE KTRA 15P BÀI 11,12,13,14 LỚP 12.docx
+    // =========================================================
+    const QUESTION_BANK = [
+      // BÀI 11: CHÈN TỆP TIN ĐA PHƯƠNG TIỆN VÀ KHUNG NỘI TUYẾN VÀO TRANG WEB
+      {
+        id: 'b11-q1', lesson: 11, lessonTitle: 'Bài 11: Đa phương tiện & Iframe',
+        question: 'Thẻ nào được sử dụng để chèn ảnh vào trang web?',
+        options: ['<img>', '<picture>', '<photo>', '<image>'],
+        answer: 0,
+        note: 'Thẻ <img> (image) dùng để nhúng hình ảnh vào trang web.'
+      },
+      {
+        id: 'b11-q2', lesson: 11, lessonTitle: 'Bài 11: Đa phương tiện & Iframe',
+        question: 'Thuộc tính nào của thẻ <img> là bắt buộc?',
+        options: ['alt', 'src', 'width', 'height'],
+        answer: 1,
+        note: 'Thuộc tính src chỉ định đường dẫn đến tệp ảnh cần hiển thị.'
+      },
+      {
+        id: 'b11-q3', lesson: 11, lessonTitle: 'Bài 11: Đa phương tiện & Iframe',
+        question: 'Để thiết lập kích thước cho ảnh trong HTML, bạn nên sử dụng thuộc tính nào?',
+        options: ['size', 'dimension', 'width và height', 'scale'],
+        answer: 2,
+        note: 'width và height dùng để đặt chiều rộng và chiều cao cho ảnh.'
+      },
+      {
+        id: 'b11-q4', lesson: 11, lessonTitle: 'Bài 11: Đa phương tiện & Iframe',
+        question: 'Thẻ nào được sử dụng để chèn video vào trang web?',
+        options: ['<audio>', '<media>', '<video>', '<movie>'],
+        answer: 2,
+        note: 'Thẻ <video> dùng để nhúng tệp video vào tài liệu HTML.'
+      },
+      {
+        id: 'b11-q5', lesson: 11, lessonTitle: 'Bài 11: Đa phương tiện & Iframe',
+        question: 'Thuộc tính nào không có trong thẻ <audio>?',
+        options: ['controls', 'autoplay', 'poster', 'src'],
+        answer: 2,
+        note: 'poster là ảnh đại diện chỉ dành cho thẻ <video>, không có trong <audio>.'
+      },
+      {
+        id: 'b11-q6', lesson: 11, lessonTitle: 'Bài 11: Đa phương tiện & Iframe',
+        question: 'Thẻ nào được sử dụng để chèn âm thanh vào trang web?',
+        options: ['<music>', '<audio>', '<sound>', '<track>'],
+        answer: 1,
+        note: 'Thẻ <audio> dùng để chèn nội dung âm thanh vào trang web.'
+      },
+      {
+        id: 'b11-q7', lesson: 11, lessonTitle: 'Bài 11: Đa phương tiện & Iframe',
+        question: 'Khi chèn khung nội tuyến vào trang web, bạn nên sử dụng thẻ nào?',
+        options: ['<iframe>', '<frame>', '<embed>', '<object>'],
+        answer: 0,
+        note: 'Thẻ <iframe> (inline frame) dùng để tạo khung nội tuyến nhúng trang web khác.'
+      },
+      {
+        id: 'b11-q8', lesson: 11, lessonTitle: 'Bài 11: Đa phương tiện & Iframe',
+        question: 'Thuộc tính nào của thẻ <iframe> không đúng?',
+        options: ['src', 'width', 'height', 'alt'],
+        answer: 3,
+        note: 'alt dùng cho thẻ <img>, không phải thuộc tính của <iframe>.'
+      },
+      {
+        id: 'b11-q9', lesson: 11, lessonTitle: 'Bài 11: Đa phương tiện & Iframe',
+        question: 'Để video tự động phát khi trang web được mở, bạn cần sử dụng thuộc tính nào trong thẻ <video>?',
+        options: ['controls', 'poster', 'autoplay', 'loop'],
+        answer: 2,
+        note: 'autoplay giúp video tự động phát khi trang tải xong.'
+      },
+      {
+        id: 'b11-q10', lesson: 11, lessonTitle: 'Bài 11: Đa phương tiện & Iframe',
+        question: 'Khi chèn liên kết đến trang web khác vào khung nội tuyến bằng thẻ <iframe>, thuộc tính nào được sử dụng để xác định nội dung hiển thị?',
+        options: ['src', 'link', 'ref', 'url'],
+        answer: 0,
+        note: 'Thuộc tính src xác định URL của trang web được hiển thị trong <iframe>.'
+      },
+
+      // BÀI 12: TẠO BIỂU MẪU
+      {
+        id: 'b12-q1', lesson: 12, lessonTitle: 'Bài 12: Tạo biểu mẫu',
+        question: 'Thẻ nào được sử dụng để tạo biểu mẫu trên web?',
+        options: ['<input>', '<label>', '<form>', '<select>'],
+        answer: 2,
+        note: 'Thẻ <form> bao bọc toàn bộ các phần tử nhập liệu của biểu mẫu.'
+      },
+      {
+        id: 'b12-q2', lesson: 12, lessonTitle: 'Bài 12: Tạo biểu mẫu',
+        question: 'Thuộc tính nào của thẻ <input> được sử dụng để xác định loại dữ liệu mà phần tử input chứa?',
+        options: ['id', 'name', 'type', 'value'],
+        answer: 2,
+        note: 'type xác định kiểu điều khiển nhập liệu như text, number, radio, checkbox...'
+      },
+      {
+        id: 'b12-q3', lesson: 12, lessonTitle: 'Bài 12: Tạo biểu mẫu',
+        question: 'Thẻ nào được sử dụng để nhóm các phần tử có liên quan trong biểu mẫu?',
+        options: ['<fieldset>', '<legend>', '<label>'],
+        answer: 0,
+        note: '<fieldset> dùng để nhóm các điều khiển liên quan trong một biểu mẫu (theo file gốc có 3 phương án A, B, C).'
+      },
+      {
+        id: 'b12-q4', lesson: 12, lessonTitle: 'Bài 12: Tạo biểu mẫu',
+        question: 'Thẻ <label> thường được sử dụng để:',
+        options: ['Nhập dữ liệu', 'Nhóm phần tử', 'Định nghĩa nhãn cho phần tử input', 'Hiển thị các lựa chọn'],
+        answer: 2,
+        note: '<label> định nghĩa nhãn mô tả cho các phần tử như <input>.'
+      },
+      {
+        id: 'b12-q5', lesson: 12, lessonTitle: 'Bài 12: Tạo biểu mẫu',
+        question: 'Để tạo một danh sách thả xuống cho phép người dùng chọn một trong các lựa chọn, thẻ nào được sử dụng?',
+        options: ['<input>', '<label>', '<select>', '<textarea>'],
+        answer: 2,
+        note: 'Thẻ <select> kết hợp với các thẻ <option> để tạo danh sách thả xuống.'
+      },
+      {
+        id: 'b12-q6', lesson: 12, lessonTitle: 'Bài 12: Tạo biểu mẫu',
+        question: 'Khi sử dụng thẻ <input> với type="radio", mục đích của nó là để:',
+        options: ['Cho phép chọn nhiều tùy chọn', 'Cho phép chọn một tùy chọn duy nhất trong một nhóm', 'Nhập dữ liệu dạng chữ', 'Nhập dữ liệu dạng số'],
+        answer: 1,
+        note: 'Nút radio cho phép người dùng chọn duy nhất 1 phương án trong cùng một nhóm (cùng thuộc tính name).'
+      },
+      {
+        id: 'b12-q7', lesson: 12, lessonTitle: 'Bài 12: Tạo biểu mẫu',
+        question: 'Để tạo một trường nhập dữ liệu cho số, thẻ <input> nên sử dụng thuộc tính nào?',
+        options: ['type="text"', 'type="number"', 'type="date"', 'type="checkbox"'],
+        answer: 1,
+        note: 'type="number" tạo ô nhập liệu chuyên dụng cho giá trị số.'
+      },
+      {
+        id: 'b12-q8', lesson: 12, lessonTitle: 'Bài 12: Tạo biểu mẫu',
+        question: 'Thẻ nào không hỗ trợ thuộc tính width và height?',
+        options: ['<video>', '<audio>', '<img>', '<iframe>'],
+        answer: 1,
+        note: 'Thẻ <audio> không có khung hình hiển thị nên không hỗ trợ width và height.'
+      },
+      {
+        id: 'b12-q9', lesson: 12, lessonTitle: 'Bài 12: Tạo biểu mẫu',
+        question: 'Thuộc tính nào của thẻ <input> không phải là thuộc tính chính để xác định dữ liệu nhập vào?',
+        options: ['id', 'name', 'type', 'value'],
+        answer: 0,
+        note: 'id chỉ dùng để định danh phần tử trong HTML/CSS/JS, không trực tiếp xác định dữ liệu gửi đi của biểu mẫu.'
+      },
+      {
+        id: 'b12-q10', lesson: 12, lessonTitle: 'Bài 12: Tạo biểu mẫu',
+        question: 'Để tạo một nút gửi thông tin trong biểu mẫu, thẻ <input> nên sử dụng thuộc tính nào?',
+        options: ['type="text"', 'type="submit"', 'type="button"', 'type="reset"'],
+        answer: 1,
+        note: 'type="submit" tạo nút gửi dữ liệu biểu mẫu lên máy chủ.'
+      },
+
+      // BÀI 13: KHÁI NIỆM, VAI TRÒ CỦA CSS
+      {
+        id: 'b13-q1', lesson: 13, lessonTitle: 'Bài 13: Khái niệm, vai trò CSS',
+        question: 'CSS viết tắt của từ nào trong tiếng Anh?',
+        options: ['Cascading Style Sheets', 'Cascading Script Sheets', 'Color Style Sheets', 'Cascading Style Systems'],
+        answer: 0,
+        note: 'CSS là viết tắt của Cascading Style Sheets.'
+      },
+      {
+        id: 'b13-q2', lesson: 13, lessonTitle: 'Bài 13: Khái niệm, vai trò CSS',
+        question: 'Trong cấu trúc CSS, phần nào xác định các thẻ HTML nào sẽ được áp dụng định dạng?',
+        options: ['Vùng mô tả', 'Thuộc tính', 'Bộ chọn', 'Giá trị'],
+        answer: 2,
+        note: 'Bộ chọn (selector) xác định phần tử HTML nào sẽ chịu ảnh hưởng của quy định CSS.'
+      },
+      {
+        id: 'b13-q3', lesson: 13, lessonTitle: 'Bài 13: Khái niệm, vai trò CSS',
+        question: 'Đoạn mã nào sau đây là ví dụ về CSS với nhiều quy định trong vùng mô tả?',
+        options: ['h1 {color: red;}', 'p {text-indent: 15px; color: blue;}', 'div {background: yellow;}', 'a {font-size: 14px;}'],
+        answer: 1,
+        note: 'Phương án B có 2 quy định (text-indent và color) ngăn cách bằng dấu chấm phẩy.'
+      },
+      {
+        id: 'b13-q4', lesson: 13, lessonTitle: 'Bài 13: Khái niệm, vai trò CSS',
+        question: 'Cách nào không phải là một cách thiết lập CSS?',
+        options: ['CSS trong', 'CSS ngoài', 'CSS nội tuyến', 'CSS tích hợp'],
+        answer: 3,
+        note: 'Có 3 cách thiết lập CSS: CSS trong (internal), CSS ngoài (external) và CSS nội tuyến (inline).'
+      },
+      {
+        id: 'b13-q5', lesson: 13, lessonTitle: 'Bài 13: Khái niệm, vai trò CSS',
+        question: 'Để kết nối tệp CSS với tệp HTML, bạn có thể sử dụng thẻ nào trong phần <head>?',
+        options: ['<script>', '<style>', '<link>', '<import>'],
+        answer: 2,
+        note: 'Dùng <link rel="stylesheet" href="..."> trong phần <head> để liên kết tệp CSS ngoài.'
+      },
+      {
+        id: 'b13-q6', lesson: 13, lessonTitle: 'Bài 13: Khái niệm, vai trò CSS',
+        question: 'Cấu trúc của một mẫu định dạng CSS đơn giản nhất bao gồm phần nào?',
+        options: ['Chỉ bộ chọn', 'Chỉ vùng mô tả', 'Bộ chọn và vùng mô tả', 'Bộ chọn, vùng mô tả và thuộc tính'],
+        answer: 2,
+        note: 'Mẫu định dạng CSS gồm 2 phần chính: Bộ chọn và vùng mô tả (đặt trong cặp ngoặc nhọn { }).'
+      },
+      {
+        id: 'b13-q7', lesson: 13, lessonTitle: 'Bài 13: Khái niệm, vai trò CSS',
+        question: 'Cách nào cho phép định dạng CSS trực tiếp trong các phần tử HTML?',
+        options: ['CSS trong', 'CSS ngoài', 'CSS nội tuyến', 'CSS liên kết'],
+        answer: 2,
+        note: 'CSS nội tuyến (inline CSS) viết trực tiếp bằng thuộc tính style="..." trong thẻ HTML.'
+      },
+      {
+        id: 'b13-q8', lesson: 13, lessonTitle: 'Bài 13: Khái niệm, vai trò CSS',
+        question: 'Nếu bạn muốn định dạng tất cả các thẻ <h1>, <h2>, và <h3> cùng một lúc, bạn nên viết CSS như thế nào?',
+        options: ['h1 h2 h3 {color: red;}', 'h1, h2, h3 {color: red;}', 'h1 h2, h3 {color: red;}', 'h1 h2 h3 {color: red;}'],
+        answer: 2,
+        note: 'Đáp án được tô đỏ trong file gốc là C. Lưu ý thực tế trong chuẩn CSS, để chọn đồng thời 3 thẻ cần dùng dấu phẩy giữa tất cả các thẻ: h1, h2, h3 {color: red;}.'
+      },
+      {
+        id: 'b13-q9', lesson: 13, lessonTitle: 'Bài 13: Khái niệm, vai trò CSS',
+        question: 'Mẫu định dạng nào dưới đây là CSS nội tuyến?',
+        options: ['<style> p {color: green;} </style>', '<link rel="stylesheet" href="styles.css">', '<p style="color: green;">Text</p>', 'h1 {color: green;}'],
+        answer: 2,
+        note: 'CSS nội tuyến sử dụng thuộc tính style trực tiếp trên thẻ mở của phần tử HTML.'
+      },
+      {
+        id: 'b13-q10', lesson: 13, lessonTitle: 'Bài 13: Khái niệm, vai trò CSS',
+        question: 'Tại sao việc sử dụng CSS có lợi hơn việc định dạng HTML trực tiếp?',
+        options: ['CSS không cần phải viết mã', 'CSS giúp tách nội dung và định dạng, giảm công việc và tăng tính đồng nhất', 'CSS làm cho trang web không cần thiết phải định dạng', 'CSS không hỗ trợ đa dạng kiểu định dạng'],
+        answer: 1,
+        note: 'CSS giúp tách riêng cấu trúc nội dung (HTML) và định dạng giao diện, dễ bảo trì và đồng bộ.'
+      },
+
+      // BÀI 14: ĐỊNH DẠNG VĂN BẢN BẰNG CSS
+      {
+        id: 'b14-q1', lesson: 14, lessonTitle: 'Bài 14: Định dạng văn bản CSS',
+        question: 'CSS có thể định dạng phông chữ như thế nào?',
+        options: ['font-family', 'font-size', 'font-weight', 'font-family, font-size, font-weight'],
+        answer: 3,
+        note: 'Cả 3 thuộc tính font-family (kiểu phông), font-size (cỡ chữ), font-weight (độ đậm) đều dùng để định dạng phông chữ.'
+      },
+      {
+        id: 'b14-q2', lesson: 14, lessonTitle: 'Bài 14: Định dạng văn bản CSS',
+        question: 'Định dạng nào sau đây được sử dụng để thiết lập màu chữ trong CSS?',
+        options: ['color', 'font-color', 'text-color', 'background-color'],
+        answer: 0,
+        note: 'Thuộc tính color thiết lập màu chữ trong CSS.'
+      },
+      {
+        id: 'b14-q3', lesson: 14, lessonTitle: 'Bài 14: Định dạng văn bản CSS',
+        question: 'Trong CSS, thuộc tính line-height dùng để:',
+        options: ['Định nghĩa chiều cao của phần tử', 'Thiết lập khoảng cách giữa các dòng văn bản', 'Định nghĩa độ rộng của chữ', 'Thiết lập khoảng cách giữa các ký tự'],
+        answer: 1,
+        note: 'line-height xác định chiều cao dòng / khoảng cách giữa các dòng văn bản.'
+      },
+      {
+        id: 'b14-q4', lesson: 14, lessonTitle: 'Bài 14: Định dạng văn bản CSS',
+        question: 'Để căn lề dòng đầu tiên của đoạn văn bản trong CSS, ta dùng thuộc tính nào?',
+        options: ['text-align', 'margin', 'text-indent', 'padding'],
+        answer: 2,
+        note: 'text-indent dùng để thụt lề dòng đầu tiên của đoạn văn bản.'
+      },
+      {
+        id: 'b14-q5', lesson: 14, lessonTitle: 'Bài 14: Định dạng văn bản CSS',
+        question: 'Tính kế thừa trong CSS có nghĩa là gì?',
+        options: [
+          'Một thuộc tính chỉ áp dụng cho một phần tử cụ thể',
+          'Một thuộc tính CSS áp dụng cho phần tử cha cũng được áp dụng cho các phần tử con, cháu',
+          'CSS chỉ áp dụng cho phần tử cuối cùng trong cây DOM',
+          'Không có sự kế thừa trong CSS'
+        ],
+        answer: 1,
+        note: 'Nhiều thuộc tính CSS (đặc biệt là định dạng văn bản) áp dụng cho thẻ cha sẽ được kế thừa xuống các thẻ con, cháu.'
+      },
+      {
+        id: 'b14-q6', lesson: 14, lessonTitle: 'Bài 14: Định dạng văn bản CSS',
+        question: 'Trong CSS, thuộc tính text-align: center; dùng để:',
+        options: ['Căn lề trái cho văn bản', 'Căn lề phải cho văn bản', 'Căn giữa văn bản', 'Căn đều hai bên văn bản'],
+        answer: 2,
+        note: 'text-align: center; dùng để căn giữa văn bản theo chiều ngang.'
+      },
+      {
+        id: 'b14-q7', lesson: 14, lessonTitle: 'Bài 14: Định dạng văn bản CSS',
+        question: 'Ký hiệu trong CSS có nghĩa là gì?',
+        options: ['Áp dụng cho các phần tử đặc biệt', 'Áp dụng cho tất cả các phần tử HTML', 'Chỉ áp dụng cho phần tử cha', 'Không có ý nghĩa gì trong CSS'],
+        answer: 1,
+        note: 'Ký hiệu bộ chọn toàn cục (*) trong CSS áp dụng cho tất cả các phần tử HTML.'
+      },
+      {
+        id: 'b14-q8', lesson: 14, lessonTitle: 'Bài 14: Định dạng văn bản CSS',
+        question: 'Thuộc tính nào có ưu tiên cao nhất trong CSS khi được sử dụng cùng với !important?',
+        options: ['color', 'font-size', 'margin', 'Tất cả các thuộc tính với !important'],
+        answer: 3,
+        note: 'Mọi thuộc tính CSS có gắn !important đều được ưu tiên cao nhất.'
+      },
+      {
+        id: 'b14-q9', lesson: 14, lessonTitle: 'Bài 14: Định dạng văn bản CSS',
+        question: 'Phần tử nào sau đây không phải là loại phông chữ trong CSS?',
+        options: ['Serif', 'Sans-serif', 'Monospace', 'Symbolic'],
+        answer: 3,
+        note: 'Các họ phông chữ cơ bản trong CSS gồm Serif, Sans-serif, Monospace, Cursive, Fantasy.'
+      },
+      {
+        id: 'b14-q10', lesson: 14, lessonTitle: 'Bài 14: Định dạng văn bản CSS',
+        question: 'Để thiết lập chiều cao dòng bằng 150% của chiều cao dòng phần tử cha, ta sử dụng:',
+        options: ['line-height: 150%;', 'line-height: 1.5;', 'line-height: 150px;', 'line-height: 150%; line-height: 1.5;'],
+        answer: 3,
+        note: 'Đáp án được tô đỏ trong file gốc là D (line-height: 150%; line-height: 1.5;).'
+      }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const STORAGE_KEY = 'azota_tin12_history_v1';
+
+    // =========================================================
+    // STATE
+    // =========================================================
+    let state = {
+      scope: 'all',        // 'all' | '11' | '12' | '13' | '14'
+      mode: 'exam',        // 'exam' | 'practice'
+      shuffleQ: false,
+      shuffleA: false,
+      durationMin: 45,
+      studentName: '',
+      questions: [],       // array of cloned question objects with optionMap
+      answers: {},         // { [index]: selectedOptionIndex }
+      flags: {},           // { [index]: true/false }
+      filter: 'all',       // 'all' | 'unanswered' | 'flagged'
+      reviewFilter: 'all', // 'all' | 'correct' | 'wrong'
+      timerId: null,
+      secondsElapsed: 0,
+      secondsRemaining: 0,
+      submitted: false,
+      currentResult: null
+    };
+
+    // =========================================================
+    // HELPERS
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Format inline HTML tags like <img>, <form>, etc. nicely as code chips
+    function formatTextWithCode(text) {
+      const escaped = escapeHtml(text);
+      return escaped
+        .replace(/(&lt;[^&]+&gt;)/g, '<code class="code-inline">$1</code>')
+        .replace(/(type="[^"]+")/g, '<code class="code-inline">$1</code>')
+        .replace(/(style="[^"]+")/g, '<code class="code-inline">$1</code>')
+        .replace(/(href="[^"]+")/g, '<code class="code-inline">$1</code>')
+        .replace(/(rel="[^"]+")/g, '<code class="code-inline">$1</code>');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(totalSeconds) {
+      const sec = Math.max(0, Math.floor(totalSeconds));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistoryItem(item) {
+      try {
+        const hist = loadHistory();
+        hist.unshift(item);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(hist.slice(0, 20)));
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function clearTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function showView(viewId) {
+      ['view-start', 'view-quiz', 'view-result'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+
+      const quizCtrls = document.getElementById('header-quiz-controls');
+      const homeCtrls = document.getElementById('header-home-controls');
+      if (viewId === 'view-quiz') {
+        quizCtrls.classList.remove('hidden');
+        quizCtrls.classList.add('flex');
+        homeCtrls.classList.add('hidden');
+      } else {
+        quizCtrls.classList.add('hidden');
+        quizCtrls.classList.remove('flex');
+        homeCtrls.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // START SCREEN LOGIC
+    // =========================================================
+    function updateScopeCount() {
+      const count = state.scope === 'all'
+        ? QUESTION_BANK.length
+        : QUESTION_BANK.filter(q => String(q.lesson) === state.scope).length;
+      document.getElementById('selected-count-label').textContent = `${count} câu hỏi`;
+      const durSelect = document.getElementById('opt-duration');
+      if (state.scope !== 'all') {
+        durSelect.value = '15';
+      } else {
+        durSelect.value = '45';
+      }
+    }
+
+    document.querySelectorAll('.scope-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.scope = btn.dataset.scope;
+        document.querySelectorAll('.scope-btn').forEach(b => {
+          b.className = 'scope-btn text-left p-3 rounded-xl border border-slate-200 hover:border-blue-300 bg-white text-slate-800 transition cursor-pointer';
+          b.querySelector('div:last-child').className = 'text-xs text-slate-500 mt-0.5';
+        });
+        btn.className = 'scope-btn active text-left p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-900 transition cursor-pointer';
+        btn.querySelector('div:last-child').className = 'text-xs text-blue-700 mt-0.5';
+        updateScopeCount();
+      });
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.className = 'mode-btn text-left p-4 rounded-xl border border-slate-200 hover:border-blue-300 bg-white transition cursor-pointer flex items-start gap-3';
+        });
+        btn.className = 'mode-btn active text-left p-4 rounded-xl border-2 border-blue-600 bg-blue-50/70 transition cursor-pointer flex items-start gap-3';
+        document.getElementById('duration-wrapper').style.opacity = state.mode === 'exam' ? '1' : '0.4';
+        document.getElementById('opt-duration').disabled = state.mode !== 'exam';
+      });
+    });
+
+    function buildQuestions(customList = null) {
+      let base = customList
+        ? customList
+        : (state.scope === 'all'
+            ? QUESTION_BANK
+            : QUESTION_BANK.filter(q => String(q.lesson) === state.scope));
+
+      if (state.shuffleQ && !customList) {
+        base = shuffleArray(base);
+      }
+
+      return base.map((q, idx) => {
+        const optionIndices = q.options.map((_, i) => i);
+        const order = state.shuffleA ? shuffleArray(optionIndices) : optionIndices;
+        const newOptions = order.map(i => q.options[i]);
+        const newAnswer = order.indexOf(q.answer);
+        return {
+          ...q,
+          displayIndex: idx + 1,
+          options: newOptions,
+          answer: newAnswer
+        };
+      });
+    }
+
+    function startQuiz(customList = null) {
+      clearTimer();
+      state.studentName = document.getElementById('input-student-name').value.trim() || 'Thí sinh';
+      state.shuffleQ = document.getElementById('opt-shuffle-q').checked;
+      state.shuffleA = document.getElementById('opt-shuffle-a').checked;
+      state.durationMin = parseInt(document.getElementById('opt-duration').value, 10) || 45;
+      state.questions = buildQuestions(customList);
+      state.answers = {};
+      state.flags = {};
+      state.filter = 'all';
+      state.submitted = false;
+      state.secondsElapsed = 0;
+      state.secondsRemaining = state.durationMin * 60;
+
+      // Update badges
+      const modeBadge = document.getElementById('quiz-mode-badge');
+      if (state.mode === 'exam') {
+        modeBadge.textContent = 'Thi thử';
+        modeBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800';
+      } else {
+        modeBadge.textContent = 'Luyện tập';
+        modeBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      }
+
+      const scopeMap = {
+        all: 'Tất cả (Bài 11–14)',
+        '11': 'Bài 11: Đa phương tiện & Iframe',
+        '12': 'Bài 12: Tạo biểu mẫu',
+        '13': 'Bài 13: Khái niệm, vai trò CSS',
+        '14': 'Bài 14: Định dạng văn bản CSS'
+      };
+      document.getElementById('quiz-scope-title').textContent = customList
+        ? `Ôn lại câu sai (${customList.length} câu)`
+        : scopeMap[state.scope];
+
+      // Reset filter UI
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = b.dataset.filter === 'all'
+          ? 'filter-btn active px-2.5 py-1 rounded-lg bg-blue-600 text-white cursor-pointer'
+          : 'filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+      });
+
+      renderQuiz();
+      startTimer();
+      showView('view-quiz');
+    }
+
+    function startTimer() {
+      const timerDisplay = document.getElementById('timer-display');
+      const timerBadge = document.getElementById('timer-badge');
+      timerBadge.className = 'flex items-center gap-1.5 bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg font-mono font-bold text-sm sm:text-base';
+
+      if (state.mode === 'exam') {
+        timerDisplay.textContent = formatTime(state.secondsRemaining);
+      } else {
+        timerDisplay.textContent = formatTime(state.secondsElapsed);
+      }
+
+      state.timerId = setInterval(() => {
+        state.secondsElapsed++;
+        if (state.mode === 'exam') {
+          state.secondsRemaining--;
+          timerDisplay.textContent = formatTime(state.secondsRemaining);
+          if (state.secondsRemaining <= 60 && state.secondsRemaining > 0) {
+            timerBadge.className = 'flex items-center gap-1.5 bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg font-mono font-bold text-sm sm:text-base animate-pulse';
+          }
+          if (state.secondsRemaining <= 0) {
+            clearTimer();
+            finalizeSubmit();
+          }
+        } else {
+          timerDisplay.textContent = formatTime(state.secondsElapsed);
+        }
+      }, 1000);
+    }
+
+    // =========================================================
+    // RENDER QUIZ & ANSWER SHEET
+    // =========================================================
+    function renderQuiz() {
+      const container = document.getElementById('questions-container');
+      let visibleCount = 0;
+      const html = state.questions.map((q, idx) => {
+        const userAns = state.answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isFlagged = !!state.flags[idx];
+
+        if (state.filter === 'unanswered' && isAnswered) return '';
+        if (state.filter === 'flagged' && !isFlagged) return '';
+        visibleCount++;
+
+        const showInstantFeedback = state.mode === 'practice' && isAnswered;
+
+        const optionsHtml = q.options.map((optText, oIdx) => {
+          const isSelected = userAns === oIdx;
+          const isCorrect = oIdx === q.answer;
+
+          let cardClass = 'border-slate-200 bg-white text-slate-800';
+          let circleClass = 'border-slate-300 text-slate-600 bg-slate-50';
+          let statusIcon = '';
+
+          if (showInstantFeedback) {
+            if (isCorrect) {
+              cardClass = 'option-disabled border-emerald-500 bg-emerald-50 text-emerald-900';
+              circleClass = 'border-emerald-600 bg-emerald-600 text-white';
+              statusIcon = '<span class="ml-auto text-emerald-700 font-bold text-xs shrink-0">✓ Đúng</span>';
+            } else if (isSelected && !isCorrect) {
+              cardClass = 'option-disabled border-rose-500 bg-rose-50 text-rose-900';
+              circleClass = 'border-rose-600 bg-rose-600 text-white';
+              statusIcon = '<span class="ml-auto text-rose-700 font-bold text-xs shrink-0">✕ Sai</span>';
+            } else {
+              cardClass = 'option-disabled border-slate-200 bg-slate-50/70 text-slate-500';
+            }
+          } else if (isSelected) {
+            cardClass = 'border-blue-600 bg-blue-50/80 text-blue-950 ring-1 ring-blue-600';
+            circleClass = 'border-blue-600 bg-blue-600 text-white';
+          }
+
+          return `
+            <button type="button" data-qidx="${idx}" data-oidx="${oIdx}"
+              class="option-card w-full text-left flex items-center gap-3 p-3 rounded-xl border ${cardClass} cursor-pointer">
+              <span class="w-8 h-8 rounded-full border font-bold text-sm flex items-center justify-center shrink-0 ${circleClass}">
+                ${LETTERS[oIdx]}
+              </span>
+              <span class="text-sm sm:text-[15px] leading-snug">${formatTextWithCode(optText)}</span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join('');
+
+        const feedbackBox = showInstantFeedback ? `
+          <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm ${userAns === q.answer ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">
+            <span class="font-bold">${userAns === q.answer ? 'Chính xác!' : `Đáp án đúng là ${LETTERS[q.answer]}.`}</span>
+            ${q.note ? `<span class="ml-1">${formatTextWithCode(q.note)}</span>` : ''}
+          </div>
+        ` : '';
+
+        return `
+          <div id="question-card-${idx}" class="bg-white rounded-2xl border ${isFlagged ? 'border-amber-400 ring-1 ring-amber-300' : 'border-slate-200'} p-4 sm:p-6 azota-shadow scroll-mt-24">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center flex-wrap gap-2">
+                <span class="font-extrabold text-blue-700 text-sm sm:text-base">Câu ${idx + 1}</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${q.lessonTitle}</span>
+              </div>
+              <button type="button" data-flag="${idx}"
+                class="flag-btn flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-lg border transition cursor-pointer ${isFlagged ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-amber-700 hover:border-amber-300'}">
+                <svg class="w-3.5 h-3.5" fill="${isFlagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>
+                </svg>
+                <span>${isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
+              </button>
+            </div>
+            <div class="text-slate-900 font-semibold text-sm sm:text-base leading-relaxed mb-4">
+              ${formatTextWithCode(q.question)}
+            </div>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${optionsHtml}
+            </div>
+            ${feedbackBox}
+          </div>
+        `;
+      }).join('');
+
+      if (visibleCount === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 azota-shadow">
+            Không có câu hỏi nào khớp với bộ lọc hiện tại.
+          </div>`;
+      } else {
+        container.innerHTML = html;
+      }
+
+      // Attach listeners
+      container.querySelectorAll('.option-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = parseInt(btn.dataset.qidx, 10);
+          const oIdx = parseInt(btn.dataset.oidx, 10);
+          state.answers[qIdx] = oIdx;
+          renderQuiz();
+        });
+      });
+
+      container.querySelectorAll('.flag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = parseInt(btn.dataset.flag, 10);
+          state.flags[qIdx] = !state.flags[qIdx];
+          renderQuiz();
+        });
+      });
+
+      renderAnswerSheet();
+    }
+
+    function renderAnswerSheet() {
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const flaggedCount = Object.values(state.flags).filter(Boolean).length;
+      const remainingCount = total - answeredCount;
+
+      document.getElementById('header-progress').textContent = `${answeredCount}/${total}`;
+      document.getElementById('bottom-answered-count').textContent = `${answeredCount}/${total}`;
+      document.getElementById('sidebar-stats-badge').textContent = `${answeredCount}/${total} đã làm`;
+      document.getElementById('stat-answered').textContent = answeredCount;
+      document.getElementById('stat-remaining').textContent = remainingCount;
+      document.getElementById('stat-flagged').textContent = flaggedCount;
+
+      const grid = document.getElementById('answer-sheet-grid');
+      grid.innerHTML = state.questions.map((q, idx) => {
+        const userAns = state.answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isFlagged = !!state.flags[idx];
+
+        let cls = 'bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400';
+        if (state.mode === 'practice' && isAnswered) {
+          cls = userAns === q.answer
+            ? 'bg-emerald-600 text-white border-emerald-600'
+            : 'bg-rose-600 text-white border-rose-600';
+        } else if (isAnswered) {
+          cls = 'bg-blue-600 text-white border-blue-600';
+        }
+
+        const flagRing = isFlagged ? 'ring-2 ring-amber-400 ring-offset-1' : '';
+        return `
+          <button type="button" data-jump="${idx}"
+            class="nav-btn h-9 rounded-lg border font-bold text-xs flex items-center justify-center relative cursor-pointer ${cls} ${flagRing}">
+            ${idx + 1}
+            ${isFlagged ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.jump;
+          if (state.filter !== 'all') {
+            state.filter = 'all';
+            document.querySelectorAll('.filter-btn').forEach(b => {
+              b.className = b.dataset.filter === 'all'
+                ? 'filter-btn active px-2.5 py-1 rounded-lg bg-blue-600 text-white cursor-pointer'
+                : 'filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+            });
+            renderQuiz();
+          }
+          const el = document.getElementById(`question-card-${idx}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+    }
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+        });
+        btn.className = 'filter-btn active px-2.5 py-1 rounded-lg bg-blue-600 text-white cursor-pointer';
+        renderQuiz();
+      });
+    });
+
+    // =========================================================
+    // SUBMIT & RESULT LOGIC
+    // =========================================================
+    function openSubmitModal() {
+      const total = state.questions.length;
+      const answered = Object.keys(state.answers).length;
+      const remaining = total - answered;
+      const msg = remaining > 0
+        ? `Bạn vẫn còn <strong class="text-rose-600">${remaining} câu chưa làm</strong>. Bạn có chắc chắn muốn nộp bài không?`
+        : `Bạn đã trả lời đầy đủ <strong>${total}/${total} câu hỏi</strong>. Sẵn sàng nộp bài để xem điểm ngay?`;
+      document.getElementById('modal-submit-msg').innerHTML = msg;
+      document.getElementById('modal-submit').classList.remove('hidden');
+    }
+
+    function finalizeSubmit() {
+      clearTimer();
+      document.getElementById('modal-submit').classList.add('hidden');
+      state.submitted = true;
+
+      const total = state.questions.length;
+      let correct = 0;
+      const lessonStats = {};
+      const wrongQuestions = [];
+
+      state.questions.forEach((q, idx) => {
+        if (!lessonStats[q.lesson]) {
+          lessonStats[q.lesson] = { lesson: q.lesson, title: `Bài ${q.lesson}`, correct: 0, total: 0 };
+        }
+        lessonStats[q.lesson].total++;
+        if (state.answers[idx] === q.answer) {
+          correct++;
+          lessonStats[q.lesson].correct++;
+        } else {
+          wrongQuestions.push(QUESTION_BANK.find(orig => orig.id === q.id) || q);
+        }
+      });
+
+      const score10 = total > 0 ? ((correct / total) * 10) : 0;
+      state.currentResult = {
+        score: score10.toFixed(1),
+        correct,
+        total,
+        timeSpent: formatTime(state.secondsElapsed),
+        lessonStats: Object.values(lessonStats).sort((a, b) => a.lesson - b.lesson),
+        wrongQuestions
+      };
+
+      // Save history
+      saveHistoryItem({
+        date: new Date().toLocaleString('vi-VN'),
+        studentName: state.studentName,
+        scope: state.scope === 'all' ? 'Bài 11–14' : `Bài ${state.scope}`,
+        mode: state.mode === 'exam' ? 'Thi thử' : 'Luyện tập',
+        score: score10.toFixed(1),
+        correct,
+        total,
+        time: formatTime(state.secondsElapsed)
+      });
+
+      renderResult();
+      showView('view-result');
+    }
+
+    function renderResult() {
+      const r = state.currentResult;
+      document.getElementById('result-student-name').textContent = state.studentName;
+      document.getElementById('result-subtitle').textContent = `Chế độ: ${state.mode === 'exam' ? 'Thi thử' : 'Luyện tập'} • Đề Tin học 12`;
+      document.getElementById('result-score').textContent = r.score;
+      document.getElementById('result-correct-text').textContent = `${r.correct}/${r.total}`;
+      document.getElementById('result-time-text').textContent = r.timeSpent;
+
+      // Lesson breakdown
+      const bd = document.getElementById('lesson-breakdown');
+      bd.innerHTML = r.lessonStats.map(st => {
+        const pct = Math.round((st.correct / st.total) * 100);
+        const barColor = pct >= 80 ? 'bg-emerald-500' : (pct >= 50 ? 'bg-amber-500' : 'bg-rose-500');
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <div class="flex items-center justify-between text-sm font-bold text-slate-800">
+              <span>${st.title}</span>
+              <span class="text-blue-700">${st.correct}/${st.total}</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full mt-2 overflow-hidden">
+              <div class="${barColor} h-full rounded-full" style="width: ${pct}%"></div>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">Đạt ${pct}%</div>
+          </div>
+        `;
+      }).join('');
+
+      const retryWrongBtn = document.getElementById('btn-retry-wrong');
+      if (r.wrongQuestions.length > 0) {
+        retryWrongBtn.classList.remove('hidden');
+        retryWrongBtn.textContent = `Làm lại ${r.wrongQuestions.length} câu sai`;
+      } else {
+        retryWrongBtn.classList.add('hidden');
+      }
+
+      state.reviewFilter = 'all';
+      document.querySelectorAll('.rfilter-btn').forEach(b => {
+        b.className = b.dataset.rfilter === 'all'
+          ? 'rfilter-btn active px-3 py-1.5 rounded-lg bg-blue-600 text-white cursor-pointer'
+          : 'rfilter-btn px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer';
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('review-container');
+      let count = 0;
+      const html = state.questions.map((q, idx) => {
+        const userAns = state.answers[idx];
+        const isCorrect = userAns === q.answer;
+        if (state.reviewFilter === 'correct' && !isCorrect) return '';
+        if (state.reviewFilter === 'wrong' && isCorrect) return '';
+        count++;
+
+        const optionsHtml = q.options.map((optText, oIdx) => {
+          const isSelected = userAns === oIdx;
+          const isRight = oIdx === q.answer;
+          let cls = 'border-slate-200 bg-slate-50/50 text-slate-600';
+          let circle = 'border-slate-300 text-slate-500 bg-white';
+          let badge = '';
+
+          if (isRight) {
+            cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-medium';
+            circle = 'border-emerald-600 bg-emerald-600 text-white';
+            badge = '<span class="ml-auto text-xs font-bold text-emerald-700 shrink-0">Đáp án đúng</span>';
+          } else if (isSelected && !isRight) {
+            cls = 'border-rose-500 bg-rose-50 text-rose-900';
+            circle = 'border-rose-600 bg-rose-600 text-white';
+            badge = '<span class="ml-auto text-xs font-bold text-rose-700 shrink-0">Bạn chọn</span>';
+          }
+
+          return `
+            <div class="flex items-center gap-3 p-2.5 rounded-xl border ${cls}">
+              <span class="w-7 h-7 rounded-full border font-bold text-xs flex items-center justify-center shrink-0 ${circle}">${LETTERS[oIdx]}</span>
+              <span class="text-sm">${formatTextWithCode(optText)}</span>
+              ${badge}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border ${isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-4 sm:p-5 azota-shadow">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-extrabold text-sm ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">Câu ${idx + 1}</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${q.lessonTitle}</span>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${isCorrect ? '✓ Đúng' : (userAns === undefined ? 'Chưa làm' : '✕ Sai')}
+              </span>
+            </div>
+            <div class="text-slate-900 font-semibold text-sm sm:text-base mb-3">${formatTextWithCode(q.question)}</div>
+            <div class="space-y-2">${optionsHtml}</div>
+            ${q.note ? `<div class="mt-3 p-3 rounded-xl bg-blue-50 border border-blue-100 text-xs sm:text-sm text-blue-900"><strong>Giải thích:</strong> ${formatTextWithCode(q.note)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = count > 0 ? html : `
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">
+          Không có câu hỏi nào trong mục lọc này.
+        </div>`;
+    }
+
+    document.querySelectorAll('.rfilter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.dataset.rfilter;
+        document.querySelectorAll('.rfilter-btn').forEach(b => {
+          b.className = 'rfilter-btn px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer';
+        });
+        btn.className = 'rfilter-btn active px-3 py-1.5 rounded-lg bg-blue-600 text-white cursor-pointer';
+        renderReviewList();
+      });
+    });
+
+    // =========================================================
+    // HISTORY MODAL
+    // =========================================================
+    function openHistoryModal() {
+      const list = loadHistory();
+      const container = document.getElementById('history-list');
+      if (list.length === 0) {
+        container.innerHTML = '<div class="text-center text-sm text-slate-500 py-8">Chưa có lịch sử làm bài nào.</div>';
+      } else {
+        container.innerHTML = list.map(item => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(item.studentName)} • ${escapeHtml(item.scope)}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(item.mode)} • ${escapeHtml(item.date)} • ${escapeHtml(item.time)}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-extrabold text-blue-700 text-base">${item.score}/10</div>
+              <div class="text-[11px] text-slate-500">${item.correct}/${item.total} đúng</div>
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('modal-history').classList.remove('hidden');
+    }
+
+    // =========================================================
+    // GLOBAL BUTTON BINDINGS
+    // =========================================================
+    document.getElementById('btn-start-quiz').addEventListener('click', () => startQuiz());
+    document.getElementById('btn-submit-top').addEventListener('click', openSubmitModal);
+    document.getElementById('btn-submit-bottom').addEventListener('click', openSubmitModal);
+    document.getElementById('btn-submit-sidebar').addEventListener('click', openSubmitModal);
+    document.getElementById('btn-cancel-submit').addEventListener('click', () => {
+      document.getElementById('modal-submit').classList.add('hidden');
+    });
+    document.getElementById('btn-confirm-submit').addEventListener('click', finalizeSubmit);
+
+    document.getElementById('btn-exit-quiz').addEventListener('click', () => {
+      clearTimer();
+      showView('view-start');
+    });
+    document.getElementById('btn-home-logo').addEventListener('click', () => {
+      clearTimer();
+      showView('view-start');
+    });
+
+    document.getElementById('btn-new-config').addEventListener('click', () => {
+      clearTimer();
+      showView('view-start');
+    });
+    document.getElementById('btn-retake-same').addEventListener('click', () => startQuiz());
+    document.getElementById('btn-retry-wrong').addEventListener('click', () => {
+      if (state.currentResult && state.currentResult.wrongQuestions.length > 0) {
+        startQuiz(state.currentResult.wrongQuestions);
+      }
+    });
+
+    document.getElementById('btn-show-history').addEventListener('click', openHistoryModal);
+    document.getElementById('btn-close-history').addEventListener('click', () => {
+      document.getElementById('modal-history').classList.add('hidden');
+    });
+    document.getElementById('btn-close-history-bottom').addEventListener('click', () => {
+      document.getElementById('modal-history').classList.add('hidden');
+    });
+    document.getElementById('btn-clear-history').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      openHistoryModal();
+    });
+  </script>
+</body>
+</html>
